@@ -169,6 +169,10 @@
   .exp-head h3 { font-size: clamp(24px, 2.6vw, 30px); color: var(--navy-900); }
   .exp-meta { color: var(--ink-2); font-size: 16px; font-variant-numeric: tabular-nums; }
   .exp-thesis { margin-bottom: 32px; }
+  @media (min-width: 721px) {
+    .exp-thesis .facet:nth-child(2) { border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+    .exp-thesis .facet:last-child { grid-column: 1 / -1; }
+  }
   .thesis-title { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; color: var(--ink); margin-bottom: 12px; text-wrap: balance; }
   .exp-sum { padding: clamp(24px, 3.5vw, 40px); padding-bottom: 0; font-size: 18px; max-width: 46em; }
   .facets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: clamp(24px, 3vw, 32px) clamp(24px, 3.5vw, 40px) clamp(24px, 3.5vw, 40px); border-top: 1px solid var(--line); }
@@ -479,15 +483,6 @@
             <span class="tag">객체지향</span>
             <ul>
               <li>데이터 수집, 지표 계산, 시뮬레이션, 성과 평가를 독립 모듈로 분리</li>
-              <li>종목이나 지표를 바꿔도 같은 구조로 재검증 가능</li>
-            </ul>
-          </div>
-          <div class="facet">
-            <h4>한계</h4>
-            <span class="tag">급등장</span>
-            <ul>
-              <li>급등장에서는 잦은 현금화로 누적 수익률이 단순 보유보다 낮아짐</li>
-              <li>수익 극대화보다 손실 관리에 초점을 둔 전략임을 확인</li>
             </ul>
           </div>
         </div>
