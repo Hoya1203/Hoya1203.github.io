@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이주호 · 금융권 지원 포트폴리오</title>
+<meta name="description" content="투자자산운용사·SQLD·컴퓨터활용능력 1급·비서 1급 자격과 일본 교환학생 경험을 갖춘 금융권 지원자 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --navy-950: #0B1A31;
+    --navy-900: #0F2340;
+    --navy-800: #17305A;
+    --navy-700: #234476;
+    --navy-100: #E3E9F2;
+    --navy-50:  #F1F4F9;
+    --paper:    #F7F9FC;
+    --surface:  #FFFFFF;
+    --ink:      #16202E;
+    --ink-2:    #3F4B5E;
+    --ink-3:    #5F6B7E;
+    --line:     #D5DCE6;
+    --line-soft:#E6EBF2;
+    --brass:    #C8A96B;
+    --on-navy:  #F3F5F9;
+    --on-navy-2:#B9C4D6;
+    --on-navy-line: rgba(200, 214, 235, .22);
+
+    --serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+    --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+
+    --wrap: 1120px;
+    --gutter: clamp(16px, 4vw, 40px);
+    --section: clamp(72px, 10vw, 128px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    font-feature-settings: "tnum" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--navy-800); color: #fff; }
+  html { scrollbar-color: #9AA7BB var(--paper); }
+
+  a { color: var(--navy-700); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--navy-900); }
+  :focus-visible { outline: 2px solid var(--navy-700); outline-offset: 3px; border-radius: 2px; }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; margin: 0; }
+  p { margin: 0; text-wrap: pretty; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 12px; z-index: 100; background: #fff; padding: 8px 14px; }
+
+  /* ── 상단 내비게이션 ───────────────────── */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--navy-950);
+    border-bottom: 1px solid var(--on-navy-line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 24px; }
+  .nav-name { font-family: var(--serif); color: var(--on-navy); text-decoration: none; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .nav ul { display: flex; gap: clamp(14px, 3vw, 32px); list-style: none; margin: 0; padding: 0; }
+  .nav ul a { color: var(--on-navy-2); text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 0; transition: color .2s ease-out; }
+  .nav ul a:hover { color: #fff; }
+
+  /* ── 표지(소개 상단) ───────────────────── */
+  .cover { background: var(--navy-900); color: var(--on-navy); }
+  .cover .wrap {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px); align-items: end;
+    padding-top: clamp(64px, 10vw, 128px); padding-bottom: clamp(64px, 9vw, 112px);
+  }
+  .cover-role { color: var(--brass); font-size: 15px; font-weight: 600; letter-spacing: .02em; margin-bottom: 20px; }
+  .cover h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 700; }
+  .cover-lede { margin-top: 28px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.7; color: var(--on-navy-2); max-width: 30em; }
+  .cover-lede strong { color: var(--on-navy); font-weight: 600; }
+  .cover-actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 50px; padding: 0 24px; border-radius: 4px;
+    font: 600 16px/1 var(--sans); text-decoration: none;
+    transition: background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-primary { background: var(--on-navy); color: var(--navy-900); }
+  .btn-primary:hover { background: #fff; color: var(--navy-950); }
+  .btn-ghost { color: var(--on-navy); border: 1px solid rgba(220, 228, 240, .4); }
+  .btn-ghost:hover { border-color: var(--on-navy); color: #fff; }
+
+  .summary { border-top: 2px solid var(--brass); }
+  .summary caption { text-align: left; font-size: 14px; color: var(--on-navy-2); padding: 14px 0 10px; caption-side: top; font-weight: 500; }
+  .summary table, table.summary { width: 100%; border-collapse: collapse; }
+  .summary th, .summary td { text-align: left; vertical-align: top; padding: 14px 0; border-bottom: 1px solid var(--on-navy-line); font-size: 16px; }
+  .summary th { width: 6.5em; color: var(--on-navy-2); font-weight: 500; padding-right: 16px; }
+  .summary td { color: var(--on-navy); font-weight: 500; }
+
+  /* ── 공통 섹션 ───────────────────── */
+  section.block { padding: var(--section) 0; }
+  section.block + section.block { border-top: 1px solid var(--line); }
+  .block-head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(24px, 5vw, 80px);
+    margin-bottom: clamp(40px, 5vw, 64px); align-items: baseline;
+  }
+  .block-head h2 { font-size: clamp(30px, 3.6vw, 42px); color: var(--navy-900); }
+  .block-head p { color: var(--ink-2); font-size: 18px; max-width: 40em; }
+  .block-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(24px, 5vw, 80px); }
+  .block-body > .side { color: var(--ink-3); font-size: 15px; }
+
+  /* ── 소개 ───────────────────── */
+  .intro-text p + p { margin-top: 1.1em; }
+  .intro-text { max-width: 40em; font-size: 18px; color: var(--ink); }
+  .values { margin: 56px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .values > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .values dt { font-family: var(--serif); font-weight: 700; color: var(--navy-900); font-size: 19px; }
+  .values dd { margin: 0; color: var(--ink-2); }
+
+  /* ── 역량(자격증 원장) ───────────────────── */
+  .ledger { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+  .ledger thead th {
+    text-align: left; font-size: 14px; font-weight: 600; color: var(--ink-3);
+    background: var(--navy-50); padding: 14px 20px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  .ledger tbody th, .ledger tbody td { text-align: left; vertical-align: top; padding: 22px 20px; border-bottom: 1px solid var(--line-soft); }
+  .ledger tbody tr:last-child > * { border-bottom: 0; }
+  .ledger tr.group th {
+    padding: 12px 20px; font-size: 14px; font-weight: 700; color: var(--navy-800);
+    background: var(--paper); border-bottom: 1px solid var(--line); border-top: 1px solid var(--line);
+  }
+  .ledger tr.group:first-child th { border-top: 0; }
+  .cert-name { font-weight: 700; font-size: 18px; color: var(--ink); line-height: 1.45; }
+  .cert-name small { display: block; font-weight: 500; font-size: 14px; color: var(--ink-3); margin-top: 2px; }
+  .ledger td { font-size: 16px; color: var(--ink-2); }
+  .ledger td.date { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .ledger td.use { color: var(--ink); }
+  .ledger col.c-name { width: 26%; } .ledger col.c-org { width: 20%; } .ledger col.c-date { width: 13%; }
+  .note { margin-top: 16px; font-size: 14px; color: var(--ink-3); }
+
+  .skill-areas { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .skill-areas > div { padding: 24px 24px 0 0; }
+  .skill-areas > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .skill-areas h3 { font-size: 19px; color: var(--navy-900); margin-bottom: 10px; }
+  .skill-areas p { color: var(--ink-2); font-size: 16px; }
+
+  /* ── 활동 및 경험 ───────────────────── */
+  .exp { background: var(--surface); border: 1px solid var(--line); }
+  .exp-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px;
+    padding: clamp(24px, 3.5vw, 40px); border-bottom: 1px solid var(--line);
+  }
+  .exp-head h3 { font-size: clamp(24px, 2.6vw, 30px); color: var(--navy-900); }
+  .exp-meta { color: var(--ink-2); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .exp-sum { padding: clamp(24px, 3.5vw, 40px); padding-bottom: 0; font-size: 18px; max-width: 46em; }
+  .facets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: clamp(24px, 3vw, 32px) clamp(24px, 3.5vw, 40px) clamp(24px, 3.5vw, 40px); border-top: 1px solid var(--line); }
+  .facet { padding: 28px 32px 28px 0; border-bottom: 1px solid var(--line); }
+  .facet:nth-child(even) { padding: 28px 0 28px 32px; border-left: 1px solid var(--line); }
+  .facet:nth-last-child(-n+2) { border-bottom: 0; padding-bottom: 4px; }
+  .facet h4 { margin: 0 0 4px; font-size: 17px; font-weight: 700; color: var(--navy-800); }
+  .facet .tag { display: inline-block; margin: 2px 0 10px; font-size: 13px; font-weight: 600; color: var(--navy-700); background: var(--navy-50); border: 1px solid var(--navy-100); padding: 4px 10px; line-height: 1.3; border-radius: 3px; }
+  .facet ul { margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 16px; }
+  .facet li { position: relative; padding-left: 16px; }
+  .facet li + li { margin-top: 6px; }
+  .facet li::before { content: ""; position: absolute; left: 0; top: .78em; width: 6px; height: 1px; background: var(--navy-700); }
+
+  .exp-more { margin-top: 32px; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .exp-more li { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+  .exp-more .when { font-variant-numeric: tabular-nums; color: var(--ink-3); font-size: 15px; }
+  .exp-more strong { color: var(--ink); display: block; }
+  .exp-more .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-weight: 600; font-size: 15px; }
+  .exp-more .asof { font-weight: 400; font-size: 14px; color: var(--ink-3); }
+
+  /* ── 연락처 ───────────────────── */
+  .contact { background: var(--navy-900); color: var(--on-navy); padding: var(--section) 0; }
+  .contact .block-head h2 { color: var(--on-navy); }
+  .contact .block-head p { color: var(--on-navy-2); }
+  .contact-list { margin: 0; padding: 0; border-top: 2px solid var(--brass); }
+  .contact-list > div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--on-navy-line); align-items: baseline; }
+  .contact-list dt { color: var(--on-navy-2); font-size: 15px; }
+  .contact-list dd { margin: 0; font-size: clamp(18px, 2vw, 22px); font-weight: 500; }
+  .contact-list a { color: var(--on-navy); text-decoration-color: rgba(243, 245, 249, .4); }
+  .contact-list a:hover { color: #fff; text-decoration-color: var(--brass); }
+  .contact .cover-actions { margin-top: 36px; }
+  .contact :focus-visible { outline-color: var(--brass); }
+
+  footer { background: var(--navy-950); color: var(--on-navy-2); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; padding-bottom: 24px; }
+
+  /* ── 반응형 ───────────────────── */
+  @media (max-width: 900px) {
+    .cover .wrap { grid-template-columns: 1fr; align-items: start; }
+    .block-head, .block-body { grid-template-columns: 1fr; }
+    .block-body > .side { order: 2; }
+    .skill-areas { grid-template-columns: 1fr; }
+    .skill-areas > div, .skill-areas > div + div { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .nav ul { gap: 14px; }
+    .nav ul a { font-size: 14px; }
+    .nav-name { font-size: 15px; }
+    .values > div, .exp-more li, .contact-list > div { grid-template-columns: 1fr; gap: 4px; }
+    .facets { grid-template-columns: 1fr; }
+    .facet, .facet:nth-child(even) { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .facet:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+    .facet:last-child { border-bottom: 0; padding-bottom: 4px; }
+
+    /* 자격증 표 → 세로 카드형 행 */
+    .ledger thead { display: none; }
+    .ledger, .ledger tbody, .ledger tr, .ledger th, .ledger td { display: block; width: 100%; }
+    .ledger tbody tr:not(.group) { padding: 18px 18px 20px; border-bottom: 1px solid var(--line-soft); }
+    .ledger tbody tr:last-child { border-bottom: 0; }
+    .ledger tbody th, .ledger tbody td { padding: 0; border: 0; }
+    .ledger tr.group th { padding: 10px 18px; }
+    .ledger td { margin-top: 6px; font-size: 15px; }
+    .ledger td[data-label]::before { content: attr(data-label); display: inline-block; width: 5.5em; color: var(--ink-3); font-size: 14px; }
+    .ledger td.use { margin-top: 10px; }
+    .ledger td.use::before { display: block; margin-bottom: 2px; }
+  }
+  @media (max-width: 400px) {
+    .nav-name { display: none; }
+    .nav .wrap { justify-content: center; }
+  }
+
+  /* ── 인쇄 ───────────────────── */
+  @media print {
+    @page { margin: 16mm; }
+    body { background: #fff; font-size: 11pt; }
+    .nav, .cover-actions, .skip { display: none !important; }
+    .cover, .contact, footer { background: #fff !important; color: var(--ink) !important; }
+    .cover h1, .contact .block-head h2 { color: var(--navy-900) !important; }
+    .cover-lede, .summary th, .contact .block-head p, .contact-list dt { color: var(--ink-2) !important; }
+    .summary td, .cover-lede strong, .contact-list a { color: var(--ink) !important; }
+    .summary th, .summary td, .contact-list > div { border-color: var(--line) !important; }
+    section.block, .contact { padding: 28px 0; }
+    .exp, .ledger tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-name" href="#top">이주호</a>
+    <nav aria-label="주요 섹션">
+      <ul>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#skills">역량</a></li>
+        <li><a href="#experience">경험</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 표지 -->
+  <div class="cover" id="top">
+    <div class="wrap">
+      <div>
+        <p class="cover-role">금융권 신입 지원자</p>
+        <h1>이주호</h1>
+        <p class="cover-lede">
+          <strong>투자자산운용사</strong> 자격으로 금융의 기본기를, <strong>SQLD·컴퓨터활용능력 1급</strong>으로 데이터를 다루는 정확성을,
+          <strong>일본 교환학생</strong> 경험으로 낯선 환경에서도 신뢰를 쌓는 법을 익혔습니다.
+        </p>
+        <div class="cover-actions">
+          <a class="btn btn-primary" href="#contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+            연락하기
+          </a>
+          <a class="btn btn-ghost" href="#skills">보유 자격 보기</a>
+        </div>
+      </div>
+
+      <table class="summary">
+        <caption>인적 사항 요약</caption>
+        <tbody>
+          <tr><th scope="row">소속</th><td>동아대학교 4학년<br>2027년 8월 졸업예정</td></tr>
+          <tr><th scope="row">전공</th><td>컴퓨터공학과 (주전공)<br>금융학과 (복수전공)</td></tr>
+          <tr><th scope="row">금융 자격</th><td>투자자산운용사</td></tr>
+          <tr><th scope="row">데이터·사무</th><td>SQLD · 컴퓨터활용능력 1급 · 비서 1급</td></tr>
+          <tr><th scope="row">어학</th><td>JLPT N2</td></tr>
+          <tr><th scope="row">해외 경험</th><td>일본 교환학생<br>규슈산업대학</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 소개 -->
+  <section class="block" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 id="about-h">소개</h2>
+        <p>숫자를 정확하게 다루고, 사람을 책임감 있게 대하는 금융인이 되고자 합니다.</p>
+      </div>
+      <div class="block-body">
+        <div class="side">금융학 · 컴퓨터공학 · 데이터 활용 · 일본어</div>
+        <div>
+          <div class="intro-text">
+            <p>
+              동아대학교에서 컴퓨터공학을 주전공, 금융학을 복수전공하며 기술과 금융을 함께 공부하고 있습니다.
+              금융업은 고객이 맡긴 자산과 정보를 다루는 일이기에, 무엇보다 정확성과 신뢰가 바탕이 되어야 한다고 생각합니다.
+              투자자산운용사 자격을 준비하며 금융상품과 투자 이론, 관련 법규를 체계적으로 공부했고,
+              SQLD와 컴퓨터활용능력 1급을 통해 데이터를 정리하고 분석하는 실무 도구를 익혔습니다.
+            </p>
+            <p>
+              일본 교환학생 기간에는 JLPT N2 수준의 일본어로 현지 수업을 듣고 생활하며,
+              다른 문화권의 사람들과 일하는 방식과 소통의 차이를 직접 경험했습니다.
+              준비된 지식과 열린 태도로, 맡은 일을 끝까지 책임지는 구성원이 되겠습니다.
+            </p>
+          </div>
+
+          <dl class="values">
+            <div>
+              <dt>정확성</dt>
+              <dd>자료와 숫자는 한 번 더 확인합니다. 데이터 자격 학습으로 익힌 검증 습관을 업무 전반에 적용합니다.</dd>
+            </div>
+            <div>
+              <dt>책임감</dt>
+              <dd>다섯 개의 자격을 직접 계획하고 취득하며, 목표를 세우고 끝까지 마무리하는 힘을 길렀습니다.</dd>
+            </div>
+            <div>
+              <dt>적응력</dt>
+              <dd>언어와 제도가 다른 일본에서 학업과 생활을 스스로 꾸려 가며, 새로운 환경에 빠르게 적응하는 법을 배웠습니다.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 역량 -->
+  <section class="block" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 id="skills-h">역량</h2>
+        <p>금융 전문 지식부터 데이터 처리, 사무 실무, 현장 이해까지 직무에 바로 연결되는 자격을 갖추었습니다.</p>
+      </div>
+
+      <table class="ledger">
+        <caption class="skip">보유 자격 및 어학 목록</caption>
+        <colgroup><col class="c-name"><col class="c-org"><col class="c-date"><col></colgroup>
+        <thead>
+          <tr><th scope="col">자격명</th><th scope="col">발급 기관</th><th scope="col">취득일</th><th scope="col">업무 연결</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th colspan="4" scope="colgroup">금융 전문</th></tr>
+          <tr>
+            <th scope="row"><span class="cert-name">투자자산운용사<small>국가공인 금융 전문 자격</small></span></th>
+            <td data-label="발급 기관">금융투자협회</td>
+            <td class="date" data-label="취득일">2024.03</td>
+            <td class="use" data-label="업무 연결">금융상품·투자 이론·자산 배분과 관련 법규에 대한 이해. 고객 상담과 상품 설명의 기초가 됩니다.</td>
+          </tr>
+
+          <tr class="group"><th colspan="4" scope="colgroup">데이터 · 사무</th></tr>
+          <tr>
+            <th scope="row"><span class="cert-name">SQLD<small>SQL 개발자</small></span></th>
+            <td data-label="발급 기관">한국데이터산업진흥원</td>
+            <td class="date" data-label="취득일">2025.04</td>
+            <td class="use" data-label="업무 연결">데이터 모델링과 SQL 작성 능력. 고객·거래 데이터를 직접 조회하고 집계할 수 있습니다.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="cert-name">컴퓨터활용능력 1급</span></th>
+            <td data-label="발급 기관">대한상공회의소</td>
+            <td class="date" data-label="취득일">2022.12</td>
+            <td class="use" data-label="업무 연결">엑셀 함수·피벗·데이터베이스 활용. 보고 자료 작성과 수치 검증을 빠르고 정확하게 처리합니다.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="cert-name">비서 1급</span></th>
+            <td data-label="발급 기관">대한상공회의소</td>
+            <td class="date" data-label="취득일">2023.04</td>
+            <td class="use" data-label="업무 연결">비즈니스 응대 예절, 일정·문서 관리, 사무 실무. 고객 응대와 부서 지원 업무에 바로 활용됩니다.</td>
+          </tr>
+
+          <tr class="group"><th colspan="4" scope="colgroup">어학 · 현장</th></tr>
+          <tr>
+            <th scope="row"><span class="cert-name">JLPT N2<small>일본어능력시험</small></span></th>
+            <td data-label="발급 기관">일본국제교육지원협회 · 국제교류기금</td>
+            <td class="date" data-label="취득일">2025.01</td>
+            <td class="use" data-label="업무 연결">업무 문서 독해와 일상·비즈니스 회화가 가능한 수준. 일본계 고객 응대와 해외 자료 조사에 활용됩니다.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="cert-name">지게차운전기능사<small>국가기술자격</small></span></th>
+            <td data-label="발급 기관">한국산업인력공단</td>
+            <td class="date" data-label="취득일">2023.11</td>
+            <td class="use" data-label="업무 연결">안전 수칙을 지키는 습관과 산업 현장에 대한 이해. 기업 고객의 업무 환경을 현실적으로 바라보는 시각이 됩니다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">자격증 사본은 요청 시 제출 가능합니다.</p>
+
+      <div class="skill-areas">
+        <div>
+          <h3>금융 이해</h3>
+          <p>투자 이론, 금융상품 구조, 자본시장 관련 법규에 대한 체계적 지식</p>
+        </div>
+        <div>
+          <h3>데이터 처리</h3>
+          <p>SQL 조회·집계, 엑셀 기반 분석과 보고 자료 작성</p>
+        </div>
+        <div>
+          <h3>소통과 응대</h3>
+          <p>비즈니스 예절에 맞춘 고객 응대, 한국어·일본어 커뮤니케이션</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 활동 및 경험 -->
+  <section class="block" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 id="exp-h">활동 및 경험</h2>
+        <p>일본에서의 한 학기 동안 언어뿐 아니라, 다른 방식으로 생각하고 일하는 사람들과 함께하는 법을 배웠습니다.</p>
+      </div>
+
+      <article class="exp">
+        <div class="exp-head">
+          <h3>일본 교환학생</h3>
+          <p class="exp-meta">규슈산업대학 · 2025.09 – 2026.02</p>
+        </div>
+        <p class="exp-sum">
+          현지 학생들과 같은 강의실에서 일본어로 수업을 듣고, 행정 절차부터 일상생활까지 스스로 해결하며 지냈습니다.
+          언어 실력은 물론, 낯선 환경에서 먼저 묻고 배우는 태도와 상대의 문화를 존중하는 소통 방식을 얻었습니다.
+        </p>
+
+        <div class="facets">
+          <div class="facet">
+            <h4>일본어 능력</h4>
+            <span class="tag">JLPT N2</span>
+            <ul>
+              <li>일본어로 진행되는 전공·교양 수업 수강과 과제 수행</li>
+              <li>발표, 토론, 보고서 등 학술적 일본어 사용</li>
+              <li>경어(敬語)를 갖춘 격식 있는 소통 경험</li>
+            </ul>
+          </div>
+          <div class="facet">
+            <h4>학업과 다양한 경험</h4>
+            <span class="tag">현지 수학</span>
+            <ul>
+              <li>현지·각국 유학생과의 팀 과제 및 교류 활동</li>
+              <li>일본의 생활 금융 환경(현금 사용 문화, 은행·결제 서비스)을 직접 체험</li>
+            </ul>
+          </div>
+          <div class="facet">
+            <h4>적응력과 자기관리</h4>
+            <span class="tag">독립 생활</span>
+            <ul>
+              <li>재류 신청, 은행 계좌 개설 등 행정 절차를 스스로 처리</li>
+              <li>제한된 생활비 안에서 예산을 세우고 관리</li>
+              <li>낯선 환경에서도 학업과 생활의 균형 유지</li>
+            </ul>
+          </div>
+          <div class="facet">
+            <h4>문화 이해</h4>
+            <span class="tag">다문화 소통</span>
+            <ul>
+              <li>약속과 절차를 중시하는 일본의 업무·생활 문화 체득</li>
+              <li>상대의 관점에서 생각하고 말하는 배려 있는 소통</li>
+              <li>다양한 국적의 유학생과 지내며 넓힌 시야</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!--
+        다른 활동(동아리, 아르바이트, 공모전, 봉사 등)을 추가하려면 아래 <li>를 복사해 내용을 바꾸세요.
+        <li><span class="when">YYYY.MM – YYYY.MM</span><div><strong>활동명</strong>역할과 배운 점을 한두 문장으로</div></li>
+      -->
+      <ul class="exp-more">
+        <li>
+          <span class="when">2022.12 – 2025.04</span>
+          <div><strong>자격 취득 학습</strong>컴퓨터활용능력 1급, 비서 1급, 지게차운전기능사, 투자자산운용사, JLPT N2, SQLD를 학업과 병행하며 순차적으로 취득</div>
+        </li>
+        <li>
+          <span class="when">2024 – 현재</span>
+          <div>
+            <strong>개인 블로그 · Threads 운영</strong>
+            네이버 블로그(2024년~)와 Threads(2025년~)에 자격증 취득 후기, 일본 교환학생 생활 기록, 맛집 리뷰 등을 꾸준히 기록하고 공유하고 있습니다.
+            경험과 정보를 정리해 읽는 사람이 이해하기 쉽게 전달하는 글쓰기 습관을 길렀습니다.
+            <span class="links"><a href="https://blog.naver.com/vvbnm1203" target="_blank" rel="noopener">네이버 블로그 · 이웃 약 2,000명</a><a href="https://www.threads.net/@_ho_yaa_" target="_blank" rel="noopener">Threads · 팔로워 약 2,300명</a><span class="asof">2026.11 기준</span></span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 연락처 -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 id="contact-h">연락처</h2>
+        <p>면접 제안이나 문의는 이메일로 보내 주시면 빠르게 회신드리겠습니다.</p>
+      </div>
+      <div class="block-body">
+        <div></div>
+        <div>
+          <dl class="contact-list">
+            <div><dt>이메일</dt><dd><a href="mailto:vvbnm1203@naver.com">vvbnm1203@naver.com</a></dd></div>
+            <div><dt>거주지</dt><dd>부산광역시 북구 화명동</dd></div>
+            <div><dt>블로그</dt><dd><a href="https://blog.naver.com/vvbnm1203" target="_blank" rel="noopener">blog.naver.com/vvbnm1203</a></dd></div>
+            <div><dt>Threads</dt><dd><a href="https://www.threads.net/@_ho_yaa_" target="_blank" rel="noopener">@_ho_yaa_</a></dd></div>
+          </dl>
+          <div class="cover-actions">
+            <a class="btn btn-primary" href="mailto:vvbnm1203@naver.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+              이메일 보내기
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 이주호</span>
+    <span>최종 업데이트 2026.11</span>
+  </div>
+</footer>
+</body>
+</html>
