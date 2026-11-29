@@ -168,6 +168,8 @@
   }
   .exp-head h3 { font-size: clamp(24px, 2.6vw, 30px); color: var(--navy-900); }
   .exp-meta { color: var(--ink-2); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .exp-thesis { margin-bottom: 32px; }
+  .thesis-title { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; color: var(--ink); margin-bottom: 12px; text-wrap: balance; }
   .exp-sum { padding: clamp(24px, 3.5vw, 40px); padding-bottom: 0; font-size: 18px; max-width: 46em; }
   .facets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: clamp(24px, 3vw, 32px) clamp(24px, 3.5vw, 40px) clamp(24px, 3.5vw, 40px); border-top: 1px solid var(--line); }
   .facet { padding: 28px 32px 28px 0; border-bottom: 1px solid var(--line); }
@@ -183,6 +185,7 @@
   .exp-more { margin-top: 32px; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
   .exp-more li { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
   .exp-more .when { font-variant-numeric: tabular-nums; color: var(--ink-3); font-size: 15px; }
+  .exp-more.exp-top { margin: 0 0 32px; }
   .exp-more strong { color: var(--ink); display: block; }
   .exp-more .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-weight: 600; font-size: 15px; }
   .exp-more .asof { font-weight: 400; font-size: 14px; color: var(--ink-3); }
@@ -430,8 +433,62 @@
     <div class="wrap">
       <div class="block-head">
         <h2 id="exp-h">활동 및 경험</h2>
-        <p>일본에서의 한 학기 동안 언어뿐 아니라, 다른 방식으로 생각하고 일하는 사람들과 함께하는 법을 배웠습니다.</p>
+        <p>금융 공공기관 실무부터 연구, 해외 학업, 현장 근무까지 다양한 환경에서 책임감 있게 일해 왔습니다.</p>
       </div>
+
+      <ul class="exp-more exp-top">
+        <li>
+          <span class="when">2026.08 (약 2주)</span>
+          <div><strong>한국예탁결제원 · 재물조사 아르바이트</strong>한국예탁결제원 부산본원 전체를 대상으로 한 재물조사에 참여했습니다. 자산 목록과 실물을 하나씩 대조하며 정확성과 꼼꼼함을 익혔습니다.</div>
+        </li>
+      </ul>
+
+      <article class="exp exp-thesis">
+        <div class="exp-head">
+          <h3>졸업논문</h3>
+          <p class="exp-meta">2026 · 동아대학교</p>
+        </div>
+        <p class="exp-sum">
+          <strong class="thesis-title">시계열 금융 데이터를 활용한 동적 리스크 관리 알고리즘 설계 및 객체지향 백테스팅 시스템 구현</strong>
+          추세에 따라 투자 비중을 자동으로 조절해 손실 폭을 줄이는 알고리즘을 설계하고, 이를 검증하는 백테스팅 시스템을 직접 구현했습니다.
+        </p>
+
+        <div class="facets">
+          <div class="facet">
+            <h4>알고리즘 설계</h4>
+            <span class="tag">이동평균 · ATR</span>
+            <ul>
+              <li>20일 이동평균선으로 상승·하락 추세를 판단</li>
+              <li>ATR(평균진폭) 지표로 변동성을 측정해 포지션 비중을 자동 조절</li>
+            </ul>
+          </div>
+          <div class="facet">
+            <h4>검증 결과</h4>
+            <span class="tag">과거 데이터 기준</span>
+            <ul>
+              <li>BTC·NEAR·SOL 3년치 데이터로 백테스팅</li>
+              <li>단순 보유 대비 최대 낙폭(MDD)을 20~25%p 축소</li>
+              <li>실제 거래 성과가 아닌, 과거 데이터 기준의 검증 결과입니다</li>
+            </ul>
+          </div>
+          <div class="facet">
+            <h4>시스템 구조</h4>
+            <span class="tag">객체지향</span>
+            <ul>
+              <li>데이터 수집, 지표 계산, 시뮬레이션, 성과 평가를 독립 모듈로 분리</li>
+              <li>종목이나 지표를 바꿔도 같은 구조로 재검증 가능</li>
+            </ul>
+          </div>
+          <div class="facet">
+            <h4>한계</h4>
+            <span class="tag">급등장</span>
+            <ul>
+              <li>급등장에서는 잦은 현금화로 누적 수익률이 단순 보유보다 낮아짐</li>
+              <li>수익 극대화보다 손실 관리에 초점을 둔 전략임을 확인</li>
+            </ul>
+          </div>
+        </div>
+      </article>
 
       <article class="exp">
         <div class="exp-head">
@@ -488,16 +545,25 @@
       -->
       <ul class="exp-more">
         <li>
+          <span class="when">2025.07 – 2025.08</span>
+          <div><strong>부산 사상구 여름 어린이 물놀이장 · 안전요원</strong>공공 시설에서 이용자 안전을 책임지는 업무를 맡았습니다. 위기 상황에 대비하고 규칙을 지키게 하며 책임감을 길렀습니다.</div>
+        </li>
+        <li>
+          <span class="when">2024.04 – 2024.08</span>
+          <div><strong>팔각도 부산화명점 · 홀서빙 정직원</strong>고객 응대와 매장 운영을 담당했고, 관리자 역할을 맡아 팀의 업무를 챙겼습니다. 현장에서 책임감과 소통 능력을 키웠습니다.</div>
+        </li>
+        <li>
           <span class="when">2022.12 – 2025.04</span>
           <div><strong>자격 취득 학습</strong>컴퓨터활용능력 1급, 비서 1급, 지게차운전기능사, 투자자산운용사, JLPT N2, SQLD를 학업과 병행하며 순차적으로 취득</div>
         </li>
         <li>
           <span class="when">2024 – 현재</span>
           <div>
-            <strong>개인 블로그 · Threads 운영</strong>
-            네이버 블로그(2024년~)와 Threads(2025년~)에 자격증 취득 후기, 일본 교환학생 생활 기록, 맛집 리뷰 등을 꾸준히 기록하고 공유하고 있습니다.
+            <strong>개인 블로그 운영</strong>
+            2024년부터 네이버 블로그에 자격증 취득 후기, 일본 교환학생 생활 기록, 맛집 리뷰 등을 꾸준히 기록하고 공유하고 있습니다.
+            다양한 주제의 글을 작성하며 독자가 원하는 정보를 파악하고 이웃을 늘려 가는 과정에서 콘텐츠 마케팅 실무를 배웠고,
             경험과 정보를 정리해 읽는 사람이 이해하기 쉽게 전달하는 글쓰기 습관을 길렀습니다.
-            <span class="links"><a href="https://blog.naver.com/vvbnm1203" target="_blank" rel="noopener">네이버 블로그 · 이웃 약 2,000명</a><a href="https://www.threads.net/@_ho_yaa_" target="_blank" rel="noopener">Threads · 팔로워 약 2,300명</a><span class="asof">2026.11 기준</span></span>
+            <span class="links"><a href="https://blog.naver.com/vvbnm1203" target="_blank" rel="noopener">네이버 블로그 · 이웃 약 2,000명</a><span class="asof">2026.11 기준</span></span>
           </div>
         </li>
       </ul>
@@ -518,7 +584,6 @@
             <div><dt>이메일</dt><dd><a href="mailto:vvbnm1203@naver.com">vvbnm1203@naver.com</a></dd></div>
             <div><dt>거주지</dt><dd>부산광역시 북구 화명동</dd></div>
             <div><dt>블로그</dt><dd><a href="https://blog.naver.com/vvbnm1203" target="_blank" rel="noopener">blog.naver.com/vvbnm1203</a></dd></div>
-            <div><dt>Threads</dt><dd><a href="https://www.threads.net/@_ho_yaa_" target="_blank" rel="noopener">@_ho_yaa_</a></dd></div>
           </dl>
           <div class="cover-actions">
             <a class="btn btn-primary" href="mailto:vvbnm1203@naver.com">
