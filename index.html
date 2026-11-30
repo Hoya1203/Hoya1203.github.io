@@ -10,9 +10,20 @@
 <meta property="og:site_name" content="이주호 포트폴리오">
 <meta property="og:title" content="이주호 | 금융권 신입 지원자 포트폴리오">
 <meta property="og:description" content="금융학·컴퓨터공학 전공, 투자자산운용사·SQLD 보유, 한국예탁결제원 실무와 일본 교환학생 경험을 갖춘 금융권 신입 지원자 이주호의 포트폴리오입니다.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="이주호 | 금융권 신입 지원자 포트폴리오">
 <meta name="twitter:description" content="금융학·컴퓨터공학 전공, 투자자산운용사·SQLD 보유, 한국예탁결제원 실무와 일본 교환학생 경험을 갖춘 금융권 신입 지원자 이주호의 포트폴리오입니다.">
+<meta property="og:image" content="https://hoya1203.github.io/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이주호 · 금융권 신입 지원자 (동아대학교 컴퓨터공학 · 금융학 복수전공)">
+<meta property="og:url" content="https://hoya1203.github.io/">
+<meta name="twitter:image" content="https://hoya1203.github.io/og-image.png">
+<meta name="twitter:image:alt" content="이주호 · 금융권 신입 지원자 (동아대학교 컴퓨터공학 · 금융학 복수전공)">
+<link rel="canonical" href="https://hoya1203.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0F2340">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,16 +269,59 @@
 
   /* ── 인쇄 ───────────────────── */
   @media print {
-    @page { margin: 16mm; }
-    body { background: #fff; font-size: 11pt; }
+    @page { margin: 14mm 15mm; }
+    body { background: #fff; font-size: 10.5pt; line-height: 1.6; }
     .nav, .cover-actions, .skip { display: none !important; }
     .cover, .contact, footer { background: #fff !important; color: var(--ink) !important; }
     .cover h1, .contact .block-head h2 { color: var(--navy-900) !important; }
     .cover-lede, .summary th, .contact .block-head p, .contact-list dt { color: var(--ink-2) !important; }
     .summary td, .cover-lede strong, .contact-list a { color: var(--ink) !important; }
+
+    /* 표지: 위쪽 여백을 없애 첫 장이 비지 않게 */
+    .cover .wrap { padding: 0 0 12px; align-items: start; }
+    .cover h1 { font-size: 30pt; }
+    .cover-lede { margin-top: 12px; font-size: 11.5pt; max-width: none; }
+    .summary caption { padding: 6px 0 4px; font-size: 9pt; }
+    .summary th, .summary td { padding: 8px 12px; }
     .summary th, .summary td, .contact-list > div { border-color: var(--line) !important; }
-    section.block, .contact { padding: 28px 0; }
-    .exp, .ledger tr { break-inside: avoid; }
+
+    /* 섹션 여백 축소 */
+    section.block, .contact { padding: 12px 0; }
+    .block-head { margin-bottom: 6px; }
+    .block-head h2 { font-size: 18pt; }
+    .block-head p { font-size: 10.5pt; max-width: none; }
+    .block-body { gap: 24px; }
+    .sub-h { margin-top: 20px; font-size: 13pt; }
+    .sub-h + .exp-more, .sub-h + .exp { margin-top: 8px; }
+    .exp-more { margin-top: 12px; }
+    .exp-more li { padding: 10px 0; }
+    .skill-areas { margin-top: 16px; }
+    .skill-areas > div { padding-top: 12px; }
+
+    /* 자격 표 */
+    .ledger tbody th, .ledger tbody td { padding: 9px 12px; }
+    .ledger tr.group th { padding: 6px 12px; }
+    .cert-name { font-size: 11pt; }
+    .ledger td, .facet ul { font-size: 10pt; }
+
+    /* 활동 카드 */
+    .exp-head { padding: 12px 16px; }
+    .exp-head h3 { font-size: 14pt; }
+    .exp-sum { padding: 12px 16px 0; font-size: 10.5pt; max-width: none; }
+    .facets { margin: 12px 16px 16px; }
+    .facet { padding: 12px 18px 12px 0; }
+    .facet:nth-child(even) { padding: 12px 0 12px 18px; }
+    .facet:nth-last-child(-n+2) { padding-bottom: 2px; }
+    .exp-thesis .facet:nth-child(2) { padding-bottom: 12px; }
+    .facet li + li { margin-top: 3px; }
+    .contact .cover-actions { margin-top: 14px; }
+
+    /* 쪽 나눔: 제목이 페이지 끝에 홀로 남지 않게, 카드가 갈라지지 않게 */
+    .block-head, .sub-h, .exp-head, .exp-sum { break-after: avoid; }
+    .exp, .exp-more li, .ledger tr, .contact-list > div { break-inside: avoid; }
+    .contact { break-inside: avoid; }
+    .facet { break-inside: avoid; }
+    footer { padding-top: 8px; }
   }
 </style>
 </head>
@@ -602,6 +656,7 @@
             <div><dt>이메일</dt><dd><a href="mailto:vvbnm1203@naver.com">vvbnm1203@naver.com</a></dd></div>
             <div><dt>거주지</dt><dd>부산광역시 북구 화명동</dd></div>
             <div><dt>블로그</dt><dd><a href="https://blog.naver.com/vvbnm1203" target="_blank" rel="noopener">blog.naver.com/vvbnm1203</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/Hoya1203" target="_blank" rel="noopener">github.com/Hoya1203</a></dd></div>
           </dl>
           <div class="cover-actions">
             <a class="btn btn-primary" href="mailto:vvbnm1203@naver.com">

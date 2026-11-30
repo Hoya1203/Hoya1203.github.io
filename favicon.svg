@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="이주호 포트폴리오">
+  <rect width="64" height="64" rx="14" fill="#0F2340"/>
+  <text x="32" y="45" text-anchor="middle"
+        font-family="'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo','Malgun Gothic',serif"
+        font-size="40" font-weight="700" fill="#F3F5F9">이</text>
+  <rect x="23" y="52" width="18" height="2.5" rx="1.25" fill="#C8A96B"/>
+</svg>
