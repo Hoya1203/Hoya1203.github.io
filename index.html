@@ -106,7 +106,7 @@
     gap: clamp(40px, 6vw, 96px); align-items: end;
     padding-top: clamp(64px, 10vw, 128px); padding-bottom: clamp(64px, 9vw, 112px);
   }
-  .cover-role { color: var(--brass); font-size: 15px; font-weight: 600; letter-spacing: .02em; margin-bottom: 20px; }
+  .cover-role { color: var(--brass); font-size: clamp(16px, 1.5vw, 18px); font-weight: 600; letter-spacing: .01em; margin-top: 14px; }
   .cover h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 700; }
   .cover-lede { margin-top: 28px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.7; color: var(--on-navy-2); max-width: 30em; }
   .cover-lede strong { color: var(--on-navy); font-weight: 600; }
@@ -171,6 +171,14 @@
   .ledger td.use { color: var(--ink); }
   .ledger col.c-name { width: 26%; } .ledger col.c-org { width: 20%; } .ledger col.c-date { width: 13%; }
   .note { margin-top: 16px; font-size: 14px; color: var(--ink-3); }
+
+  .cert-extra { margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .cert-extra > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 16px; padding: 16px 24px 16px 0; align-items: baseline; }
+  .cert-extra > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .cert-extra dt { font-size: 14px; font-weight: 600; color: var(--ink-3); }
+  .cert-extra dd { margin: 0; font-size: 16px; color: var(--ink-2); }
+  .cert-extra strong { color: var(--ink); font-weight: 700; margin-right: 4px; }
+  .cert-extra .when { display: block; font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
   .skill-areas { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
   .skill-areas > div { padding: 24px 24px 0 0; }
@@ -300,7 +308,7 @@
   /* ── 인포그래픽: 논문 시스템 흐름도 ───────────────────── */
   .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 12px 0 18px; padding: 0; list-style: none; counter-reset: step; }
   .facet .flow li { position: relative; margin: 0; padding: 14px 16px 16px; background: var(--navy-50); border: 1px solid var(--navy-100); border-radius: 4px; counter-increment: step; }
-  .facet .flow li::before { content: "0" counter(step); position: static; width: auto; height: auto; background: none; display: block; font-size: 12px; font-weight: 700; color: #8A6D35; letter-spacing: .04em; }
+  .facet .flow li::before { content: "0" counter(step); position: static; width: auto; height: auto; background: none; display: block; font-size: 12px; font-weight: 700; color: #765A26; letter-spacing: .04em; }
   .flow li + li::after { content: ""; position: absolute; left: -22px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: no-repeat center / 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23234476' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4'/%3E%3C/svg%3E"); }
   .flow b { display: block; font-size: 16px; color: var(--navy-900); }
   .flow small { display: block; font-size: 13px; color: var(--ink-3); line-height: 1.45; margin-top: 2px; }
@@ -342,6 +350,9 @@
     .ledger td.use::before { display: block; margin-bottom: 2px; }
 
     .fig-d { font-size: 14px; }
+    .cert-extra { grid-template-columns: 1fr; }
+    .cert-extra > div, .cert-extra > div + div { padding: 14px 0; border-left: 0; }
+    .cert-extra > div + div { border-top: 1px solid var(--line-soft); }
     .tl-hint { display: block; }
     .tl { grid-template-columns: 5.2em minmax(0, 1fr); }
     .tl-row > .lbl { position: sticky; left: 0; z-index: 2; background: var(--surface); font-size: 13px; }
@@ -376,13 +387,18 @@
     .summary, .contact-list { border-top-color: var(--navy-900) !important; }
 
     /* A4 폭(약 673px)에 맞춘 문서형 배치 */
-    .cover .wrap { padding-top: 0; padding-bottom: 24px; gap: 32px; align-items: start; }
+    .cover .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); padding-top: 0; padding-bottom: 24px; gap: 28px; align-items: start; }
+    .summary th { width: 5.5em; }
     .block-head, .block-body { grid-template-columns: 1fr; gap: 8px; }
     .block-head { margin-bottom: 20px; }
     .block-body > .side { display: none; }
     .sub-h { margin-top: 32px; }
     .ledger thead { display: table-header-group; }
     .ledger tbody th, .ledger tbody td { padding: 12px 14px; }
+    .ledger { table-layout: fixed; }
+    .ledger col.c-name { width: 23%; } .ledger col.c-org { width: 19%; } .ledger col.c-date { width: 11%; }
+    .ledger td, .ledger td.use { font-size: 9.5pt; line-height: 1.6; }
+    .cert-name { font-size: 11pt; }
 
     /* 제목이 페이지 끝에 홀로 남지 않게 */
     h2, h3, h4, .block-head, .exp-head { break-after: avoid; }
@@ -396,7 +412,7 @@
     .figures li:first-child { border-left: 0; }
     .fig-n { font-size: 26pt; }
     .fig-d { font-size: 9pt; }
-    .tl-wrap, .figures, .flow, .skill-areas { break-inside: avoid; }
+    .tl-wrap, .figures, .flow, .skill-areas, .cert-extra { break-inside: avoid; }
     .tl-wrap { padding: 14px; }
     .tl-scroll { overflow: visible; }
     .tl { min-width: 0; font-size: 9pt; }
@@ -429,8 +445,8 @@
   <div class="cover" id="top">
     <div class="wrap">
       <div>
-        <p class="cover-role">금융권 신입 지원자</p>
         <h1>이주호</h1>
+        <p class="cover-role">금융권 신입 지원자 · 금융학 × 컴퓨터공학</p>
         <p class="cover-lede">
           <strong>투자자산운용사</strong> 자격으로 금융의 기본기를, <strong>한국예탁결제원</strong> 재물조사로 검증하는 습관을,
           <strong>금융 데이터 기반 졸업논문</strong>으로 숫자를 근거로 판단하는 힘을 익혔습니다.
@@ -453,7 +469,8 @@
           <tr><th scope="row">금융 자격</th><td>투자자산운용사</td></tr>
           <tr><th scope="row">데이터·사무</th><td>SQLD · 컴퓨터활용능력 1급 · 비서 1급</td></tr>
           <tr><th scope="row">일본어</th><td>JLPT N2<br>규슈산업대학 교환학생</td></tr>
-          <tr><th scope="row">병역</th><td>공군 병장 만기전역<br>2022.07 – 2024.04</td></tr>
+          <tr><th scope="row">수상·장학</th><td>금융학과 성적 1등 전액 장학금 (2025-1)<br>BDAN 서포터즈 3기 우수활동상 1등</td></tr>
+          <tr><th scope="row">병역</th><td>공군 병장 만기전역 (2022.07 – 2024.04)<br>전술항공통제장비(ROMAD) 운용</td></tr>
         </tbody>
       </table>
     </div>
@@ -465,8 +482,8 @@
       <ul>
         <li><span class="fig-k">보유 자격·어학</span><span class="fig-n">6<small>개</small></span><span class="fig-d">투자자산운용사 · SQLD · 컴활 1급 외</span></li>
         <li><span class="fig-k">졸업논문 백테스팅</span><span class="fig-n">20~25<small>%p</small></span><span class="fig-d">단순 보유 대비 최대 낙폭(MDD) 축소 · 과거 데이터 기준</span></li>
-        <li><span class="fig-k">서포터즈 팀장</span><span class="fig-n">150+<small>명</small></span><span class="fig-d">팀원 8명과 함께 모은 서명 캠페인 참여자</span></li>
-        <li><span class="fig-k">일본 교환학생</span><span class="fig-n">6<small>개월</small></span><span class="fig-d">규슈산업대학 · JLPT N2 수준 일본어로 수학</span></li>
+        <li><span class="fig-k">금융학과 성적</span><span class="fig-n">1<small>등</small></span><span class="fig-d">2025학년도 1학기 전액 성적장학금 · 동아대학교</span></li>
+        <li><span class="fig-k">BDAN 서포터즈 3기</span><span class="fig-n">1<small>등</small></span><span class="fig-d">우수활동상 · SNS 운영본부 팀장으로 300명+ 컨퍼런스 운영</span></li>
       </ul>
     </div>
   </section>
@@ -506,7 +523,11 @@
             </div>
             <div>
               <dt>리더십</dt>
-              <dd>BDAN 대학생 서포터즈 팀장으로 팀원 8명을 이끌며 서명 캠페인을 운영했고, 음식점 근무 시 관리자 역할을 맡아 팀의 업무를 챙겼습니다.</dd>
+              <dd>BDAN 대학생 서포터즈 1기 팀장으로 팀원 8명을 이끌며 서명 캠페인을 운영했고, 3기에서는 SNS 운영본부 팀장으로 우수활동상 1등을 받았습니다. 음식점 근무 때는 홀서빙 관리자 역할까지 맡아 팀의 업무를 챙겼습니다.</dd>
+            </div>
+            <div>
+              <dt>데이터 활용력</dt>
+              <dd>컴퓨터공학 주전공으로 데이터를 논리적으로 다루고, SQLD와 컴퓨터활용능력 1급으로 정리·분석하는 실무 도구를 갖췄습니다. 졸업논문에서는 백테스팅 시스템을 직접 구현해 단순 보유 대비 최대 낙폭을 20~25%p 줄이는 결과를 냈습니다.</dd>
             </div>
           </dl>
         </div>
@@ -578,6 +599,17 @@
       </table>
       <p class="note">자격증 사본은 요청 시 제출 가능합니다.</p>
 
+      <dl class="cert-extra" aria-label="준비 중인 자격과 기타 어학 성적">
+        <div>
+          <dt>준비 중</dt>
+          <dd><strong>정보처리기사</strong> 필기 합격 <span class="when">실기 2027.04 응시 예정</span></dd>
+        </div>
+        <div>
+          <dt>기타 어학</dt>
+          <dd><strong>TOEIC 825점</strong> <span class="when">2026.01 유효기간 만료</span></dd>
+        </div>
+      </dl>
+
       <div class="skill-areas">
         <div>
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg></span>
@@ -615,15 +647,16 @@
           <ul class="tl-legend" aria-hidden="true">
             <li><i></i>기간</li>
             <li><i class="dot"></i>자격 취득</li>
-            <li><i class="dot key"></i>핵심 금융 자격</li>
+            <li><i class="dot key"></i>핵심 자격·수상</li>
           </ul>
         </figcaption>
         <div class="tl-scroll">
-          <div class="tl" role="img" aria-label="2022년 7월부터 2027년 8월까지의 이력. 공군 복무(2022.07–2024.04) 중 컴퓨터활용능력 1급, 비서 1급, 지게차운전기능사, 투자자산운용사 등 4개 자격 취득. 이후 홀서빙 근무, BDAN 서포터즈 팀장, JLPT N2와 SQLD 취득, 물놀이장 안전요원, 일본 교환학생(2025.09–2026.02), 졸업논문(2026), 한국예탁결제원 재물조사(2026.08)를 거쳐 2027년 8월 졸업 예정.">
+          <div class="tl" role="img" aria-label="2022년 7월부터 2027년 8월까지의 이력. 공군 복무(2022.07–2024.04) 중 컴퓨터활용능력 1급, 비서 1급, 지게차운전기능사, 투자자산운용사 등 4개 자격 취득. 이후 홀서빙 근무, BDAN 서포터즈 1기 팀장, JLPT N2와 SQLD 취득, 2025학년도 1학기 학과 성적 1등 장학금, 물놀이장 안전요원, 일본 교환학생(2025.09–2026.02), 졸업논문(2026), BDAN 서포터즈 3기 SNS 운영본부 팀장(2026.04–12, 우수활동상 1등), 한국예탁결제원 재물조사(2026.08)를 거쳐 2027년 8월 졸업 예정.">
             <div class="tl-row">
               <span class="lbl">학업·병역</span>
               <div class="lane"><i class="yr" style="left:calc(6 / var(--m) * 100%)"></i><i class="yr" style="left:calc(18 / var(--m) * 100%)"></i><i class="yr" style="left:calc(30 / var(--m) * 100%)"></i><i class="yr" style="left:calc(42 / var(--m) * 100%)"></i><i class="yr" style="left:calc(54 / var(--m) * 100%)"></i>
                 <span class="bar svc" style="--s:0;--w:22"><span>공군 병장 만기전역<em>2022.07–2024.04 · 복무 중 자격 4개 취득</em></span></span>
+                <span class="pin key" style="--s:32"><span>성적장학금<em>2025-1 · 학과 1등</em></span></span>
                 <span class="bar" style="--s:38;--w:6"><span>일본 교환학생<em>2025.09–2026.02</em></span></span>
                 <span class="grad" style="--s:61.5"><span>졸업 예정<em>2027.08</em></span></span>
               </div>
@@ -637,10 +670,16 @@
               </div>
             </div>
             <div class="tl-row">
-              <span class="lbl">연구·대외</span>
+              <span class="lbl">연구</span>
               <div class="lane"><i class="yr" style="left:calc(6 / var(--m) * 100%)"></i><i class="yr" style="left:calc(18 / var(--m) * 100%)"></i><i class="yr" style="left:calc(30 / var(--m) * 100%)"></i><i class="yr" style="left:calc(42 / var(--m) * 100%)"></i><i class="yr" style="left:calc(54 / var(--m) * 100%)"></i>
-                <span class="bar" style="--s:26;--w:4"><span>BDAN 서포터즈 팀장<em>2024.09–12</em></span></span>
                 <span class="bar thesis" style="--s:42;--w:12"><span>졸업논문 · 리스크 관리 알고리즘<em>2026</em></span></span>
+              </div>
+            </div>
+            <div class="tl-row">
+              <span class="lbl">대외활동</span>
+              <div class="lane"><i class="yr" style="left:calc(6 / var(--m) * 100%)"></i><i class="yr" style="left:calc(18 / var(--m) * 100%)"></i><i class="yr" style="left:calc(30 / var(--m) * 100%)"></i><i class="yr" style="left:calc(42 / var(--m) * 100%)"></i><i class="yr" style="left:calc(54 / var(--m) * 100%)"></i>
+                <span class="bar" style="--s:26;--w:4"><span>BDAN 서포터즈 1기 · 팀장<em>2024.09–12</em></span></span>
+                <span class="bar key end" style="--s:45;--w:9"><span>BDAN 서포터즈 3기 · 팀장<em>2026.04–12 · 우수활동상 1등</em></span></span>
               </div>
             </div>
             <div class="tl-row certs">
@@ -765,8 +804,27 @@
         </div>
       </article>
 
+      <h3 class="sub-h">수상 및 장학</h3>
+      <ul class="exp-more">
+        <li>
+          <span class="when">2025학년도 1학기</span>
+          <div><strong>전액 성적장학금 · 동아대학교</strong>금융학과 전체 성적 1등으로 받은 장학금입니다.</div>
+        </li>
+        <li>
+          <span class="when">2026</span>
+          <div><strong>BEYOND BUSAN 3기 서포터즈 · 우수활동상 1등 · 부산디지털자산거래소(BDAN)</strong>SNS 운영본부 팀장으로 활동하며 받은 상입니다.</div>
+        </li>
+      </ul>
+
       <h3 class="sub-h">대외활동</h3>
       <ul class="exp-more">
+        <li>
+          <span class="when">2026.04 – 2026.12</span>
+          <div>
+            <strong>부산디지털자산거래소(BDAN) 대학생 서포터즈 'BEYOND BUSAN' 3기 · SNS 운영본부 팀장</strong>
+            팀원 8명을 이끌며 카드뉴스 등 각종 콘텐츠를 제작했고, 300명 이상이 참석한 컨퍼런스 운영을 맡았습니다. 우수활동상 1등을 받았습니다.
+          </div>
+        </li>
         <li>
           <span class="when">2024.09 – 2024.12</span>
           <div>
