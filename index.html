@@ -101,16 +101,17 @@
 
   /* ── 표지(소개 상단) ───────────────────── */
   .cover { background: var(--navy-900); color: var(--on-navy); }
-  .cover .wrap {
-    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: clamp(40px, 6vw, 96px); align-items: end;
-    padding-top: clamp(64px, 10vw, 128px); padding-bottom: clamp(64px, 9vw, 112px);
+  .cover .wrap { padding-top: clamp(56px, 8vw, 104px); padding-bottom: 0; }
+  .cover-head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 24px clamp(40px, 6vw, 96px); align-items: end;
+    padding-bottom: clamp(48px, 6vw, 72px);
   }
   .cover-role { color: var(--brass); font-size: clamp(16px, 1.5vw, 18px); font-weight: 600; letter-spacing: .01em; margin-top: 14px; }
   .cover h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 700; }
-  .cover-lede { margin-top: 28px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.7; color: var(--on-navy-2); max-width: 30em; }
+  .cover-lede { margin-top: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.7; color: var(--on-navy-2); max-width: 30em; }
   .cover-lede strong { color: var(--on-navy); font-weight: 600; }
-  .cover-actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .cover-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
 
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
@@ -124,12 +125,13 @@
   .btn-ghost { color: var(--on-navy); border: 1px solid var(--on-navy-edge); }
   .btn-ghost:hover { border-color: var(--on-navy); color: #fff; }
 
-  .summary { border-top: 2px solid var(--brass); }
-  .summary caption { text-align: left; font-size: 14px; color: var(--on-navy-2); padding: 14px 0 10px; caption-side: top; font-weight: 500; }
-  .summary table, table.summary { width: 100%; border-collapse: collapse; }
-  .summary th, .summary td { text-align: left; vertical-align: top; padding: 14px 0; border-bottom: 1px solid var(--on-navy-line); font-size: 16px; }
-  .summary th { width: 6.5em; color: var(--on-navy-2); font-weight: 500; padding-right: 16px; }
-  .summary td { color: var(--on-navy); font-weight: 500; }
+  /* 인적 사항: 표지 바로 아래 4열 명세 */
+  .facts { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .facts dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 0 clamp(24px, 3vw, 36px); }
+  .facts dl > div { padding: 20px clamp(16px, 2vw, 28px) 0; }
+  .facts dl > div:nth-child(4n+1) { padding-left: 0; }
+  .facts dt { font-size: 14px; font-weight: 600; color: var(--ink-3); }
+  .facts dd { margin: 4px 0 0; font-size: 16px; font-weight: 500; color: var(--ink); line-height: 1.6; }
   .nw { white-space: nowrap; }
 
   /* ── 공통 섹션 ───────────────────── */
@@ -252,15 +254,15 @@
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; padding-bottom: 24px; }
 
   /* ── 인포그래픽: 핵심 수치 ───────────────────── */
-  .figures { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .figures { border-top: 2px solid var(--brass); }
   .figures ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .figures li { padding: clamp(28px, 3.5vw, 44px) clamp(16px, 2vw, 28px); border-left: 1px solid var(--line-soft); }
+  .figures li { padding: clamp(24px, 3vw, 36px) clamp(16px, 2vw, 28px) clamp(36px, 4vw, 52px); border-left: 1px solid var(--on-navy-line); }
   .figures li:first-child { border-left: 0; padding-left: 0; }
   .figures li:last-child { padding-right: 0; }
-  .fig-k { display: block; font-size: 14px; font-weight: 600; color: var(--ink-3); }
-  .fig-n { display: block; margin: 8px 0 12px; font-family: var(--serif); font-weight: 700; color: var(--navy-900); font-size: clamp(36px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
-  .fig-n small { font-family: var(--sans); font-size: .42em; font-weight: 600; letter-spacing: 0; margin-left: 4px; color: var(--navy-700); }
-  .fig-d { display: block; font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+  .fig-k { display: block; font-size: 14px; font-weight: 600; color: var(--on-navy-2); }
+  .fig-n { display: block; margin: 8px 0 12px; font-family: var(--serif); font-weight: 700; color: #fff; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
+  .fig-n small { font-family: var(--sans); font-size: .36em; font-weight: 600; letter-spacing: 0; margin-left: 4px; color: var(--brass); }
+  .fig-d { display: block; font-size: 15px; color: var(--on-navy-2); line-height: 1.55; }
 
   /* ── 인포그래픽: 이력 타임라인 ───────────────────── */
   .tl-wrap { background: var(--surface); border: 1px solid var(--line); padding: clamp(20px, 3vw, 36px); margin: 0 0 8px; }
@@ -316,14 +318,16 @@
 
   /* ── 반응형 ───────────────────── */
   @media screen and (max-width: 900px) {
-    .cover .wrap { grid-template-columns: 1fr; align-items: start; }
+    .cover-head { grid-template-columns: 1fr; align-items: start; }
+    .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts dl > div:nth-child(odd) { padding-left: 0; }
     .block-head, .block-body { grid-template-columns: 1fr; }
     .block-body > .side { order: 2; }
     .skill-areas { grid-template-columns: 1fr; }
     .skill-areas > div, .skill-areas > div + div { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
     .figures ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .figures li:nth-child(odd) { border-left: 0; padding-left: 0; }
-    .figures li:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+    .figures li:nth-child(n+3) { border-top: 1px solid var(--on-navy-line); }
     .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flow li:nth-child(3)::after { display: none; }
   }
@@ -351,6 +355,8 @@
     .ledger td.use::before { display: block; margin-bottom: 2px; }
 
     .fig-d { font-size: 14px; }
+    .facts dd { font-size: 15px; }
+    .facts dl > div, .facts dl > div:nth-child(4n+1) { padding: 18px 16px 0 0; }
     .cert-extra { grid-template-columns: 1fr; }
     .cert-extra > div, .cert-extra > div + div { padding: 14px 0; border-left: 0; }
     .cert-extra > div + div { border-top: 1px solid var(--line-soft); }
@@ -372,9 +378,11 @@
     .nav, .cover-actions, .skip { display: none !important; }
     .cover, .contact, footer { background: #fff !important; color: var(--ink) !important; }
     .cover h1, .contact .block-head h2 { color: var(--navy-900) !important; }
-    .cover-lede, .summary th, .contact .block-head p, .contact-list dt { color: var(--ink-2) !important; }
-    .summary td, .cover-lede strong, .contact-list a { color: var(--ink) !important; }
-    .summary th, .summary td, .contact-list > div { border-color: var(--line) !important; }
+    .cover-lede, .contact .block-head p, .contact-list dt, .fig-k, .fig-d { color: var(--ink-2) !important; }
+    .cover-lede strong, .contact-list a { color: var(--ink) !important; }
+    .fig-n { color: var(--navy-900) !important; }
+    .fig-n small { color: var(--navy-700) !important; }
+    .figures li, .contact-list > div { border-color: var(--line) !important; }
     section.block, .contact { padding: 28px 0; }
     .exp-brief, .ledger tr, .facet li, .exp-head { break-inside: avoid; }
     .facet h5, .facet .tag { break-after: avoid; }
@@ -384,12 +392,15 @@
 
     /* 남색 위에서만 쓰던 색을 종이용으로 (Brass-on-Navy Rule) */
     .cover-role { color: var(--navy-800) !important; }
-    .summary caption { color: var(--ink-3) !important; }
-    .summary, .contact-list { border-top-color: var(--navy-900) !important; }
+    .figures, .contact-list { border-top-color: var(--navy-900) !important; }
 
     /* A4 폭(약 673px)에 맞춘 문서형 배치 */
-    .cover .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); padding-top: 0; padding-bottom: 24px; gap: 28px; align-items: start; }
-    .summary th { width: 5.5em; }
+    .cover .wrap { padding-top: 0; }
+    .cover-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; padding-bottom: 20px; }
+    .facts { border-bottom: 0; }
+    .facts dl { padding: 0 0 8px; }
+    .facts dl > div, .facts dl > div:nth-child(4n+1) { padding: 12px 14px 0 0; }
+    .facts dd { font-size: 9.5pt; }
     .block-head, .block-body { grid-template-columns: 1fr; gap: 8px; }
     .block-head { margin-bottom: 20px; }
     .block-body > .side { display: none; }
@@ -406,12 +417,10 @@
     .thesis-result, .values > div, .exp-more li, .contact-list > div { break-inside: avoid; }
 
     /* 인포그래픽 인쇄용 */
-    .figures { border: 1px solid var(--line); }
     .figures ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .figures li { padding: 14px 12px; border-top: 0 !important; }
-    .figures li:nth-child(odd) { border-left: 1px solid var(--line-soft); padding-left: 12px; }
-    .figures li:first-child { border-left: 0; }
-    .figures li:last-child { padding-right: 12px; }
+    .figures li:nth-child(odd) { border-left: 1px solid var(--line); padding-left: 12px; }
+    .figures li:first-child { border-left: 0; padding-left: 0; }
     .fig-n { font-size: 26pt; }
     .fig-d { font-size: 9pt; }
     .tl-wrap, .figures, .flow, .cert-extra > div, .skill-areas > div, .facet { break-inside: avoid; }
@@ -450,47 +459,52 @@
   <!-- 표지 -->
   <div class="cover" id="top">
     <div class="wrap">
-      <div>
-        <h1>이주호</h1>
-        <p class="cover-role">금융권 신입 지원자 · 금융학 × 컴퓨터공학</p>
-        <p class="cover-lede">
-          <strong>투자자산운용사</strong> 자격으로 금융의 기본기를, <strong>한국예탁결제원</strong> 재물조사로 검증하는 습관을,
-          <strong>금융 데이터 기반 졸업논문</strong>으로 숫자를 근거로 판단하는 힘을 익혔습니다.
-        </p>
-        <div class="cover-actions">
-          <a class="btn btn-primary" href="#contact">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
-            연락하기
-          </a>
-          <a class="btn btn-ghost" href="#skills">보유 자격 보기</a>
+      <div class="cover-head">
+        <div>
+          <h1>이주호</h1>
+          <p class="cover-role">금융권 신입 지원자 · 금융학 × 컴퓨터공학</p>
+        </div>
+        <div>
+          <p class="cover-lede">
+            <strong>투자자산운용사</strong> 자격으로 금융의 기본기를, <strong>한국예탁결제원</strong> 재물조사로 검증하는 습관을,
+            <strong>금융 데이터 기반 졸업논문</strong>으로 숫자를 근거로 판단하는 힘을 익혔습니다.
+          </p>
+          <div class="cover-actions">
+            <a class="btn btn-primary" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+              연락하기
+            </a>
+            <a class="btn btn-ghost" href="#skills">보유 자격 보기</a>
+          </div>
         </div>
       </div>
 
-      <table class="summary">
-        <caption>인적 사항 요약</caption>
-        <tbody>
-          <tr><th scope="row">소속</th><td>동아대학교 4학년<br>2027년 8월 졸업예정</td></tr>
-          <tr><th scope="row">전공</th><td>컴퓨터공학과 (주전공)<br>금융학과 (복수전공)</td></tr>
-          <tr><th scope="row">근무 경험</th><td>한국예탁결제원 재물조사 (단기, 약 2주)</td></tr>
-          <tr><th scope="row">금융 자격</th><td>투자자산운용사</td></tr>
-          <tr><th scope="row">데이터·사무</th><td>SQLD · 컴퓨터활용능력 1급 · 비서 1급</td></tr>
-          <tr><th scope="row">일본어</th><td>JLPT N2<br>규슈산업대학 교환학생</td></tr>
-          <tr><th scope="row">수상·장학</th><td>금융학과 성적 1등 전액 장학금 <span class="nw">(2025-1)</span><br>BDAN 서포터즈 3기 우수활동상 1등</td></tr>
-          <tr><th scope="row">병역</th><td>공군 병장 만기전역 <span class="nw">(2022.07 – 2024.04)</span><br>전술항공통제장비 운용</td></tr>
-        </tbody>
-      </table>
+      <!-- 핵심 수치 -->
+      <section class="figures" aria-label="핵심 수치">
+        <ul>
+          <li><span class="fig-k">보유 자격·어학</span><span class="fig-n">6<small>개</small></span><span class="fig-d">투자자산운용사 · SQLD · 컴활 1급 외</span></li>
+          <li><span class="fig-k">졸업논문 백테스팅</span><span class="fig-n">20~25<small>%p</small></span><span class="fig-d">단순 보유 대비 최대 낙폭(MDD) 축소 · 과거 데이터 기준</span></li>
+          <li><span class="fig-k">금융학과 성적</span><span class="fig-n">1<small>등</small></span><span class="fig-d">2025학년도 1학기 전액 성적장학금 · 동아대학교</span></li>
+          <li><span class="fig-k">일본 교환학생</span><span class="fig-n">6<small>개월</small></span><span class="fig-d">규슈산업대학 · JLPT N2 수준 일본어로 수학</span></li>
+        </ul>
+      </section>
     </div>
   </div>
 
-  <!-- 핵심 수치 -->
-  <section class="figures" aria-label="핵심 수치">
+  <!-- 인적 사항 요약 -->
+  <section class="facts" aria-labelledby="facts-h">
     <div class="wrap">
-      <ul>
-        <li><span class="fig-k">보유 자격·어학</span><span class="fig-n">6<small>개</small></span><span class="fig-d">투자자산운용사 · SQLD · 컴활 1급 외</span></li>
-        <li><span class="fig-k">졸업논문 백테스팅</span><span class="fig-n">20~25<small>%p</small></span><span class="fig-d">단순 보유 대비 최대 낙폭(MDD) 축소 · 과거 데이터 기준</span></li>
-        <li><span class="fig-k">금융학과 성적</span><span class="fig-n">1<small>등</small></span><span class="fig-d">2025학년도 1학기 전액 성적장학금 · 동아대학교</span></li>
-        <li><span class="fig-k">일본 교환학생</span><span class="fig-n">6<small>개월</small></span><span class="fig-d">규슈산업대학 · JLPT N2 수준 일본어로 수학</span></li>
-      </ul>
+      <h2 id="facts-h" class="sr-only">인적 사항 요약</h2>
+      <dl>
+        <div><dt>소속</dt><dd>동아대학교 4학년<br>2027년 8월 졸업예정</dd></div>
+        <div><dt>전공</dt><dd>컴퓨터공학과 (주전공)<br>금융학과 (복수전공)</dd></div>
+        <div><dt>근무 경험</dt><dd>한국예탁결제원 재물조사<br>(단기, 약 2주)</dd></div>
+        <div><dt>금융 자격</dt><dd>투자자산운용사</dd></div>
+        <div><dt>데이터·사무</dt><dd>SQLD<br>컴퓨터활용능력 1급 · 비서 1급</dd></div>
+        <div><dt>일본어</dt><dd>JLPT N2<br>규슈산업대학 교환학생</dd></div>
+        <div><dt>수상·장학</dt><dd>금융학과 성적 1등 전액 장학금 <span class="nw">(2025-1)</span><br>BDAN 서포터즈 3기 우수활동상 1등</dd></div>
+        <div><dt>병역</dt><dd>공군 병장 만기전역 <span class="nw">(2022.07 – 2024.04)</span><br>전술항공통제장비 운용</dd></div>
+      </dl>
     </div>
   </section>
 
