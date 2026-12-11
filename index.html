@@ -130,6 +130,7 @@
   .summary th, .summary td { text-align: left; vertical-align: top; padding: 14px 0; border-bottom: 1px solid var(--on-navy-line); font-size: 16px; }
   .summary th { width: 6.5em; color: var(--on-navy-2); font-weight: 500; padding-right: 16px; }
   .summary td { color: var(--on-navy); font-weight: 500; }
+  .nw { white-space: nowrap; }
 
   /* ── 공통 섹션 ───────────────────── */
   section.block { padding: var(--section) 0; }
@@ -255,10 +256,10 @@
   .figures ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .figures li { padding: clamp(28px, 3.5vw, 44px) clamp(16px, 2vw, 28px); border-left: 1px solid var(--line-soft); }
   .figures li:first-child { border-left: 0; padding-left: 0; }
+  .figures li:last-child { padding-right: 0; }
   .fig-k { display: block; font-size: 14px; font-weight: 600; color: var(--ink-3); }
-  .fig-n { display: block; margin: 6px 0 8px; font-family: var(--serif); font-weight: 700; color: var(--navy-900); font-size: clamp(36px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
+  .fig-n { display: block; margin: 8px 0 12px; font-family: var(--serif); font-weight: 700; color: var(--navy-900); font-size: clamp(36px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
   .fig-n small { font-family: var(--sans); font-size: .42em; font-weight: 600; letter-spacing: 0; margin-left: 4px; color: var(--navy-700); }
-  .fig-n::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 14px; background: var(--brass); }
   .fig-d { display: block; font-size: 15px; color: var(--ink-2); line-height: 1.55; }
 
   /* ── 인포그래픽: 이력 타임라인 ───────────────────── */
@@ -375,7 +376,7 @@
     .summary td, .cover-lede strong, .contact-list a { color: var(--ink) !important; }
     .summary th, .summary td, .contact-list > div { border-color: var(--line) !important; }
     section.block, .contact { padding: 28px 0; }
-    .exp-brief, .ledger tr, .facet li, .exp-head, .exp-sum { break-inside: avoid; }
+    .exp-brief, .ledger tr, .facet li, .exp-head { break-inside: avoid; }
     .facet h5, .facet .tag { break-after: avoid; }
     footer { display: none; }
     .ledger tr.group { break-after: avoid; }
@@ -410,9 +411,14 @@
     .figures li { padding: 14px 12px; border-top: 0 !important; }
     .figures li:nth-child(odd) { border-left: 1px solid var(--line-soft); padding-left: 12px; }
     .figures li:first-child { border-left: 0; }
+    .figures li:last-child { padding-right: 12px; }
     .fig-n { font-size: 26pt; }
     .fig-d { font-size: 9pt; }
-    .tl-wrap, .figures, .flow, .skill-areas, .cert-extra { break-inside: avoid; }
+    .tl-wrap, .figures, .flow, .cert-extra > div, .skill-areas > div, .facet { break-inside: avoid; }
+    /* 크롬은 그리드 행을 페이지 사이에서 나누지 못해 빈 페이지가 생김 → 인쇄에선 flex로 */
+    .facets { display: flex; flex-wrap: wrap; }
+    .facet { flex: 0 0 50%; }
+    .exp-thesis .facet:last-child { flex-basis: 100%; }
     .tl-wrap { padding: 14px; }
     .tl-scroll { overflow: visible; }
     .tl { min-width: 0; font-size: 9pt; }
@@ -469,8 +475,8 @@
           <tr><th scope="row">금융 자격</th><td>투자자산운용사</td></tr>
           <tr><th scope="row">데이터·사무</th><td>SQLD · 컴퓨터활용능력 1급 · 비서 1급</td></tr>
           <tr><th scope="row">일본어</th><td>JLPT N2<br>규슈산업대학 교환학생</td></tr>
-          <tr><th scope="row">수상·장학</th><td>금융학과 성적 1등 전액 장학금 (2025-1)<br>BDAN 서포터즈 3기 우수활동상 1등</td></tr>
-          <tr><th scope="row">병역</th><td>공군 병장 만기전역 (2022.07 – 2024.04)<br>전술항공통제장비 운용</td></tr>
+          <tr><th scope="row">수상·장학</th><td>금융학과 성적 1등 전액 장학금 <span class="nw">(2025-1)</span><br>BDAN 서포터즈 3기 우수활동상 1등</td></tr>
+          <tr><th scope="row">병역</th><td>공군 병장 만기전역 <span class="nw">(2022.07 – 2024.04)</span><br>전술항공통제장비 운용</td></tr>
         </tbody>
       </table>
     </div>
