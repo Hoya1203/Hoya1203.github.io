@@ -232,17 +232,22 @@
   .proj-pair { display: grid; gap: 32px; margin-top: 32px; }
   .proj-pair > .proj + .proj { margin-top: 0; }
   @media (min-width: 961px) {
-    .proj-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-    .proj-pair .exp-head { padding: clamp(20px, 2.2vw, 28px); }
+    .proj-pair { --pp: clamp(20px, 2.2vw, 28px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+    .proj-pair .exp-head { padding: var(--pp); }
     .proj-pair .exp-head h4 { flex: 1 1 100%; font-size: clamp(21px, 1.9vw, 24px); }
-    .proj-pair .exp-sum { padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.2vw, 28px) 0; font-size: 17px; }
-    .proj-pair .facets { grid-template-columns: minmax(0, 1fr); margin: clamp(20px, 2vw, 24px) clamp(20px, 2.2vw, 28px); }
+    /* 소개 문구는 2줄 고정: 카드마다 같은 높이에서 지표 줄이 시작되도록 */
+    .proj-pair .exp-sum {
+      padding: var(--pp) var(--pp) 0; font-size: 17px;
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+      min-height: calc(var(--pp) + 3.5em); min-height: calc(var(--pp) + 2lh);
+    }
+    .proj-pair .facets { grid-template-columns: minmax(0, 1fr); margin: clamp(20px, 2vw, 24px) var(--pp); }
     .proj-pair .facet { padding: 20px 0; }
     .proj-pair .facet:nth-child(even) { padding: 20px 0; border-left: 0; }
     .proj-pair .facet:nth-last-child(-n+2) { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .proj-pair .facet:last-child { padding-bottom: 4px; border-bottom: 0; }
     .proj-pair .facet ul { font-size: 15px; }
-    .proj-pair .proj-links { margin: 0 clamp(20px, 2.2vw, 28px); padding: 16px 0 clamp(20px, 2.2vw, 28px); }
+    .proj-pair .proj-links { margin: 0 var(--pp); padding: 16px 0 var(--pp); }
   }
   @media (min-width: 961px) {
     .proj-pair .proj { display: flex; flex-direction: column; }
@@ -897,79 +902,77 @@
         <p>졸업논문에서 다룬 리스크 지표를 자산배분·기업가치 비교·절세 설계로 넓혀, 숫자로 판단을 검증하는 도구를 직접 만들었습니다.</p>
       </div>
 
-      <article class="exp exp-primary proj">
-        <div class="exp-head">
-          <h4>Quantfolio Lab · 자산배분 백테스트</h4>
-          <p class="exp-meta">개인 프로젝트 · 2026.12 · React</p>
-        </div>
-        <p class="exp-sum">6개 자산(KOSPI200·S&amp;P500·NASDAQ100·미국 10년 국채·금·현금)의 비중과 리밸런싱 주기에 따라 장기 수익과 손실 위험이 어떻게 달라지는지 비교합니다.</p>
-        <div class="facets">
-          <div class="facet">
-            <h5>핵심 지표</h5>
-            <ul>
-              <li>CAGR · 변동성 · 샤프지수 · MDD · 칼마비율</li>
-              <li>과거 VaR / CVaR (95% · 99%)</li>
-              <li>5,000개 경로 몬테카를로(10년)로 원금 손실 확률</li>
-            </ul>
+      <div class="proj-pair">
+        <article class="exp exp-primary proj">
+          <div class="exp-head">
+            <h4>Quantfolio Lab · 자산배분 백테스트</h4>
+            <p class="exp-meta">개인 프로젝트 · 2026.12 · React</p>
           </div>
-          <div class="facet">
-            <h5>검증 방식</h5>
-            <ul>
-              <li>2006–2025년 월별 수익률 240개로 백테스트</li>
-              <li>배당 재투자 ON/OFF 차이를 따로 계산해 비교</li>
-              <li>계산 로직을 수치 테스트 35개로 검증</li>
-            </ul>
+          <p class="exp-sum">6개 자산 비중과 리밸런싱 주기에 따른 수익·위험을 비교합니다.</p>
+          <div class="facets">
+            <div class="facet">
+              <h5>핵심 지표</h5>
+              <ul>
+                <li>CAGR·변동성·샤프지수·MDD·칼마비율</li>
+                <li>VaR/CVaR 95·99%와 5,000회 원금손실 확률</li>
+              </ul>
+            </div>
+            <div class="facet">
+              <h5>검증 방식</h5>
+              <ul>
+                <li>2006–2025 월별 수익률 240개 백테스트</li>
+                <li>계산 로직 수치 테스트 35개로 검증</li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <p class="proj-links"><a href="https://hoya1203.github.io/quantfolio-lab/" target="_blank" rel="noopener"><span>데모</span>hoya1203.github.io/quantfolio-lab<span class="sr-only"> (새 창)</span></a><a href="https://github.com/Hoya1203/quantfolio-lab" target="_blank" rel="noopener"><span>코드</span>github.com/Hoya1203/quantfolio-lab<span class="sr-only"> (새 창)</span></a></p>
-      </article>
+          <p class="proj-links"><a href="https://hoya1203.github.io/quantfolio-lab/" target="_blank" rel="noopener"><span>데모</span>hoya1203.github.io/quantfolio-lab<span class="sr-only"> (새 창)</span></a><a href="https://github.com/Hoya1203/quantfolio-lab" target="_blank" rel="noopener"><span>코드</span>github.com/Hoya1203/quantfolio-lab<span class="sr-only"> (새 창)</span></a></p>
+        </article>
 
-      <article class="exp exp-primary proj">
-        <div class="exp-head">
-          <h4>Valuation Lab · 기업 적정가치 비교</h4>
-          <p class="exp-meta">개인 프로젝트 · 2026.12 · React</p>
-        </div>
-        <p class="exp-sum">삼성전자·현대차·KB금융·네이버·셀트리온의 5개년(2021–2025) 연결 재무제표와 연말 종가로 현재 주가가 적정가치 대비 어느 수준인지 여러 지표로 비교합니다.</p>
-        <div class="facets">
-          <div class="facet">
-            <h5>핵심 지표</h5>
-            <ul>
-              <li>PER · PBR · PSR · EV/EBITDA · 배당수익률 · ROE · 부채비율</li>
-              <li>PER·PBR 5개년 밴드에서 현재 배수의 위치</li>
-            </ul>
+        <article class="exp exp-primary proj">
+          <div class="exp-head">
+            <h4>Valuation Lab · 기업 적정가치 비교</h4>
+            <p class="exp-meta">개인 프로젝트 · 2026.12 · React</p>
           </div>
-          <div class="facet">
-            <h5>검증 방식</h5>
-            <ul>
-              <li>5년 FCF 할인 + 영구성장 말기가치로 주당가치 산출</li>
-              <li>할인율 ±1%p · 성장률 ±2%p 민감도 표와 보수·기본·낙관 시나리오</li>
-              <li>은행(KB금융)과 금융 자회사가 연결된 현대차는 DCF·EV/EBITDA에서 제외하고 사유를 표시</li>
-            </ul>
+          <p class="exp-sum">5개 종목의 5개년 재무제표로 현재 주가의 적정가치 수준을 비교합니다.</p>
+          <div class="facets">
+            <div class="facet">
+              <h5>핵심 지표</h5>
+              <ul>
+                <li>PER·PBR·PSR·EV/EBITDA·ROE·부채비율</li>
+                <li>PER·PBR 5개년 밴드 내 현재 위치</li>
+              </ul>
+            </div>
+            <div class="facet">
+              <h5>검증 방식</h5>
+              <ul>
+                <li>5년 FCF 할인 + 영구성장 말기가치</li>
+                <li>할인율·성장률 민감도, 3가지 시나리오</li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <p class="proj-links"><a href="https://hoya1203.github.io/valuation-lab/" target="_blank" rel="noopener"><span>데모</span>hoya1203.github.io/valuation-lab<span class="sr-only"> (새 창)</span></a><a href="https://github.com/Hoya1203/valuation-lab" target="_blank" rel="noopener"><span>코드</span>github.com/Hoya1203/valuation-lab<span class="sr-only"> (새 창)</span></a></p>
-      </article>
+          <p class="proj-links"><a href="https://hoya1203.github.io/valuation-lab/" target="_blank" rel="noopener"><span>데모</span>hoya1203.github.io/valuation-lab<span class="sr-only"> (새 창)</span></a><a href="https://github.com/Hoya1203/valuation-lab" target="_blank" rel="noopener"><span>코드</span>github.com/Hoya1203/valuation-lab<span class="sr-only"> (새 창)</span></a></p>
+        </article>
+      </div>
       <div class="proj-pair">
         <article class="exp exp-primary proj">
           <div class="exp-head">
             <h4>핀플랜 · 연금·ISA 절세 플래너</h4>
             <p class="exp-meta">개인 프로젝트 · 2026.12 · React</p>
           </div>
-          <p class="exp-sum">연봉과 연금저축·IRP·ISA 납입액, 기대 수익률을 넣으면 세액공제와 비과세 혜택, 은퇴 시점의 세후 수령액을 한 화면에서 비교합니다.</p>
+          <p class="exp-sum">납입액과 기대 수익률로 절세액과 은퇴 후 실수령액을 계산합니다.</p>
           <div class="facets">
             <div class="facet">
               <h5>핵심 지표</h5>
               <ul>
-                <li>올해 절감액 · 10년 누적 절감액 · 은퇴 시점 세후 차이</li>
-                <li>계좌별 한도 소진율 (연금저축 600만 · 연금저축+IRP 900만 · ISA)</li>
+                <li>올해·10년 누적 절세액, 은퇴 시 세후 차이</li>
+                <li>연금저축 600만·IRP 900만·ISA 한도</li>
               </ul>
             </div>
             <div class="facet">
               <h5>검증 방식</h5>
               <ul>
-                <li>현재 나이부터 은퇴까지 해마다 납입·수익·세금을 다시 계산</li>
-                <li>ISA 만기 후 연금계좌 전환 혜택과 연도별 납입 명세 비교</li>
-                <li>조건을 바꾸면 즉시 재계산하고, 입력값은 브라우저에만 저장</li>
+                <li>은퇴까지 해마다 납입·수익·세금 재계산</li>
+                <li>ISA 만기 전환 혜택, 연도별 납입 명세</li>
               </ul>
             </div>
           </div>
@@ -981,21 +984,20 @@
             <h4>Taxfolio · 해외주식 양도소득세</h4>
             <p class="exp-meta">개인 프로젝트 · 2026.12 · React</p>
           </div>
-          <p class="exp-sum">해외주식 매수·매도 내역과 환율을 입력하면 확정 손익을 손익통산해 과세표준과 예상 세액(기본공제 250만 원, 22%)을 계산하고, 연말 손절 전후 세액을 나란히 보여 줍니다.</p>
+          <p class="exp-sum">매수·매도 내역과 환율로 과세표준과 예상 양도소득세를 계산합니다.</p>
           <div class="facets">
             <div class="facet">
               <h5>핵심 지표</h5>
               <ul>
-                <li>총 매도금액 · 통산 전 이익/손실 · 과세표준 · 예상 세액</li>
-                <li>손익통산 절세액, 종목별 확정손익·수익률·보유 평가손익</li>
+                <li>총 매도금액·과세표준·예상 세액</li>
+                <li>손익통산 절세액, 종목별 확정손익·수익률</li>
               </ul>
             </div>
             <div class="facet">
               <h5>검증 방식</h5>
               <ul>
-                <li>과세 대상인 확정 손익과 보유분 평가손익을 분리해 계산</li>
-                <li>종목별 손절을 켜고 끄면 세액 변화를 즉시 비교</li>
-                <li>계산 표를 CSV로 내려받아 직접 검산</li>
+                <li>확정 손익과 보유분 평가손익 분리 계산</li>
+                <li>종목별 손절 ON/OFF로 세액 즉시 비교</li>
               </ul>
             </div>
           </div>
