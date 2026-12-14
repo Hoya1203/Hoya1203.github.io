@@ -17,6 +17,7 @@ https://hoya1203.github.io
 - 글꼴: Noto Serif KR(제목), Pretendard(본문). 색: 남색 `#0F2340`, 금색 `#C8A96B`.
 - 모바일 레이아웃과 A4 인쇄용 스타일을 함께 지원합니다. 브라우저에서 인쇄하면 문서형으로 출력됩니다.
 - `main` 브랜치에 반영하면 GitHub Pages로 자동 배포됩니다.
+- `quantfolio-lab/`, `valuation-lab/`, `finplan/`, `taxfolio/`에는 각 웹앱의 정적 빌드가 들어 있어 `/quantfolio-lab/` 같은 하위 경로에서 실행됩니다.
 
 ## 수정 방법
 

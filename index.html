@@ -228,6 +228,26 @@
 
   /* ── 프로젝트 ───────────────────── */
   .proj + .proj { margin-top: 32px; }
+  /* 나란히 놓는 프로젝트 쌍: 카드 규격은 그대로, 폭만 절반 */
+  .proj-pair { display: grid; gap: 32px; margin-top: 32px; }
+  .proj-pair > .proj + .proj { margin-top: 0; }
+  @media (min-width: 961px) {
+    .proj-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .proj-pair .exp-head { padding: clamp(20px, 2.2vw, 28px); }
+    .proj-pair .exp-head h4 { flex: 1 1 100%; font-size: clamp(21px, 1.9vw, 24px); }
+    .proj-pair .exp-sum { padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.2vw, 28px) 0; font-size: 17px; }
+    .proj-pair .facets { grid-template-columns: minmax(0, 1fr); margin: clamp(20px, 2vw, 24px) clamp(20px, 2.2vw, 28px); }
+    .proj-pair .facet { padding: 20px 0; }
+    .proj-pair .facet:nth-child(even) { padding: 20px 0; border-left: 0; }
+    .proj-pair .facet:nth-last-child(-n+2) { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .proj-pair .facet:last-child { padding-bottom: 4px; border-bottom: 0; }
+    .proj-pair .facet ul { font-size: 15px; }
+    .proj-pair .proj-links { margin: 0 clamp(20px, 2.2vw, 28px); padding: 16px 0 clamp(20px, 2.2vw, 28px); }
+  }
+  @media (min-width: 961px) {
+    .proj-pair .proj { display: flex; flex-direction: column; }
+    .proj-pair .proj-links { margin-top: auto; }
+  }
   .proj-links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 clamp(24px, 3.5vw, 40px); padding: 18px 0 clamp(24px, 3.5vw, 40px); border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; }
   .proj-links span { display: inline-block; color: var(--ink-3); font-weight: 500; margin-right: 8px; }
   .proj-note { margin-top: 16px; font-size: 14px; color: var(--ink-3); }
@@ -874,7 +894,7 @@
     <div class="wrap">
       <div class="block-head">
         <h2 id="proj-h">프로젝트</h2>
-        <p>졸업논문에서 다룬 리스크 지표를 자산배분과 기업가치 비교로 넓혀, 숫자로 판단을 검증하는 도구를 직접 만들었습니다.</p>
+        <p>졸업논문에서 다룬 리스크 지표를 자산배분·기업가치 비교·절세 설계로 넓혀, 숫자로 판단을 검증하는 도구를 직접 만들었습니다.</p>
       </div>
 
       <article class="exp exp-primary proj">
@@ -929,7 +949,60 @@
         </div>
         <p class="proj-links"><a href="https://hoya1203.github.io/valuation-lab/" target="_blank" rel="noopener"><span>데모</span>hoya1203.github.io/valuation-lab<span class="sr-only"> (새 창)</span></a><a href="https://github.com/Hoya1203/valuation-lab" target="_blank" rel="noopener"><span>코드</span>github.com/Hoya1203/valuation-lab<span class="sr-only"> (새 창)</span></a></p>
       </article>
-      <p class="proj-note">Quantfolio Lab은 교육용 근사 수익률, Valuation Lab은 S&amp;P Global 집계 연결 재무 수치와 네이버증권 종가(업종 비교군은 가상)를 사용합니다. 실제 투자 성과나 투자 권유가 아닙니다.</p>
+      <div class="proj-pair">
+        <article class="exp exp-primary proj">
+          <div class="exp-head">
+            <h4>핀플랜 · 연금·ISA 절세 플래너</h4>
+            <p class="exp-meta">개인 프로젝트 · 2026.12 · React</p>
+          </div>
+          <p class="exp-sum">연봉과 연금저축·IRP·ISA 납입액, 기대 수익률을 넣으면 세액공제와 비과세 혜택, 은퇴 시점의 세후 수령액을 한 화면에서 비교합니다.</p>
+          <div class="facets">
+            <div class="facet">
+              <h5>핵심 지표</h5>
+              <ul>
+                <li>올해 절감액 · 10년 누적 절감액 · 은퇴 시점 세후 차이</li>
+                <li>계좌별 한도 소진율 (연금저축 600만 · 연금저축+IRP 900만 · ISA)</li>
+              </ul>
+            </div>
+            <div class="facet">
+              <h5>검증 방식</h5>
+              <ul>
+                <li>현재 나이부터 은퇴까지 해마다 납입·수익·세금을 다시 계산</li>
+                <li>ISA 만기 후 연금계좌 전환 혜택과 연도별 납입 명세 비교</li>
+                <li>조건을 바꾸면 즉시 재계산하고, 입력값은 브라우저에만 저장</li>
+              </ul>
+            </div>
+          </div>
+          <p class="proj-links"><a href="https://hoya1203.github.io/finplan/" target="_blank" rel="noopener"><span>데모</span>hoya1203.github.io/finplan<span class="sr-only"> (새 창)</span></a></p>
+        </article>
+
+        <article class="exp exp-primary proj">
+          <div class="exp-head">
+            <h4>Taxfolio · 해외주식 양도소득세</h4>
+            <p class="exp-meta">개인 프로젝트 · 2026.12 · React</p>
+          </div>
+          <p class="exp-sum">해외주식 매수·매도 내역과 환율을 입력하면 확정 손익을 손익통산해 과세표준과 예상 세액(기본공제 250만 원, 22%)을 계산하고, 연말 손절 전후 세액을 나란히 보여 줍니다.</p>
+          <div class="facets">
+            <div class="facet">
+              <h5>핵심 지표</h5>
+              <ul>
+                <li>총 매도금액 · 통산 전 이익/손실 · 과세표준 · 예상 세액</li>
+                <li>손익통산 절세액, 종목별 확정손익·수익률·보유 평가손익</li>
+              </ul>
+            </div>
+            <div class="facet">
+              <h5>검증 방식</h5>
+              <ul>
+                <li>과세 대상인 확정 손익과 보유분 평가손익을 분리해 계산</li>
+                <li>종목별 손절을 켜고 끄면 세액 변화를 즉시 비교</li>
+                <li>계산 표를 CSV로 내려받아 직접 검산</li>
+              </ul>
+            </div>
+          </div>
+          <p class="proj-links"><a href="https://hoya1203.github.io/taxfolio/" target="_blank" rel="noopener"><span>데모</span>hoya1203.github.io/taxfolio<span class="sr-only"> (새 창)</span></a></p>
+        </article>
+      </div>
+      <p class="proj-note">Quantfolio Lab은 교육용 근사 수익률, Valuation Lab은 S&amp;P Global 집계 연결 재무 수치와 네이버증권 종가(업종 비교군은 가상)를 사용합니다. 핀플랜의 절세액은 단순화한 가정으로 계산한 추정치이고, Taxfolio는 2026년 개인 기준으로 계산하므로 실제 신고 세액과 다를 수 있습니다. 실제 투자 성과나 투자·세무 자문이 아닙니다.</p>
     </div>
   </section>
 
